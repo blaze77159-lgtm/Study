@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Camera, LogOut, Moon, Sun } from 'lucide-react';
+import { Camera, Download, LogOut, Moon, Sun } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { firebaseProjectInfo } from '../lib/firebase';
@@ -189,6 +189,23 @@ export const SettingsView: React.FC<{ settings: AppSettings | null }> = ({ setti
             </p>
           </div>
           <PWAInstallButton />
+        </div>
+
+        <div className="p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Android Studio Project Export</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Download the complete EDU MASTER source code, <span className="font-mono">SRC/</span> bundle, and buildable Capacitor Android project as a ZIP archive.
+            </p>
+          </div>
+          <a
+            href="/api/export/android-project.zip"
+            download="EDU-MASTER-Android-Project.zip"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
+          >
+            <Download className="h-4 w-4" />
+            Download ZIP
+          </a>
         </div>
 
         <div className="p-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">

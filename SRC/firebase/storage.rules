@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (
+          request.auth.token.email == 'khedangorai70@gmail.com' ||
+          firestore.exists(/databases/ai-studio-fe271be3-bae8-4357-a27a-9b0ac2aea3b2/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    match /avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.size < 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+    }
+
+    match /courses/{courseId}/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() &&
+        request.resource.size < 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+    }
+
+    match /materials/{materialId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() &&
+        request.resource.size < 50 * 1024 * 1024;
+    }
+
+    match /lectures/{courseId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() &&
+        request.resource.size < 500 * 1024 * 1024 &&
+        request.resource.contentType.matches('video/.*');
+    }
+  }
+}

@@ -47,6 +47,17 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
+app.get('/api/export/android-project.zip', (_req, res) => {
+  const zipPath = path.resolve(__dirname, 'public', 'EDU-MASTER-Android-Project.zip');
+  if (!fs.existsSync(zipPath)) {
+    res.status(404).json({ error: 'Export archive not found. Please regenerate the Android project archive.' });
+    return;
+  }
+  res.setHeader('Content-Type', 'application/zip');
+  res.setHeader('Content-Disposition', 'attachment; filename="EDU-MASTER-Android-Project.zip"');
+  res.sendFile(zipPath);
+});
+
 // Public service configuration status (never exposes secrets)
 app.get('/api/config/status', (_req, res) => {
   const razorpayConfigured = Boolean(

@@ -1,0 +1,9 @@
+{
+	"appId": "com.kaushik.edumaster",
+	"appName": "EDU MASTER",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {}
+}
