@@ -1,0 +1,6 @@
+{
+  "name": "EDU MASTER",
+  "description": "EDU MASTER — Learn. Practice. Succeed. Complete EdTech learning platform with courses, structured video lectures, live classes, study materials, online exams, and an administrator CMS. Made by Kaushik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

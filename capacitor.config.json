@@ -1,0 +1,14 @@
+{
+  "appId": "com.kaushik.edumaster",
+  "appName": "EDU MASTER",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "buildOptions": {
+      "releaseType": "AAB"
+    }
+  }
+}
